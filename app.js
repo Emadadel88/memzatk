@@ -172,7 +172,6 @@
     document.body.style.overflow = '';
   }
 
-  document.querySelector('#goLibrary').addEventListener('click', () => document.querySelector('#library').scrollIntoView({ behavior: 'smooth' }));
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closePlayer));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closePlayer(); });
   searchInput.addEventListener('input', render);

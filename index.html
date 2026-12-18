@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#100d19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <meta name="description" content="ميمزاتك هنا — مكتبة فيديوهات الميمز للمعاينة والتنزيل." />
   <title>ميمزاتك هنا 🎬</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +22,7 @@
   </div>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="ميمزاتك هنا"><span class="brand-icon">✦</span> ميمزاتك <b>هنا</b></a>
-    <a class="top-link" href="#library">المكتبة <span>↙</span></a>
+    <nav class="top-actions"><a class="top-link" href="library.html">المكتبة <span>↙</span></a><button class="icon-button" data-open-settings aria-label="الإعدادات">⚙</button><button class="install-button" data-install>تثبيت التطبيق <span>↓</span></button></nav>
   </header>
 
   <main id="home">
@@ -28,7 +31,7 @@
         <div class="eyebrow"><span class="live-dot"></span> أرشيف الضحك الرسمي</div>
         <h1>لحظات عادية،<br /><span class="gradient-text">ضحك مش عادي.</span></h1>
         <p>كل الميمز اللي بتدور عليها في مكان واحد. شوفها، اختار الجودة، وخدها معاك.</p>
-        <button class="primary-button" id="goLibrary">افتح مكتبة الميمز <span>←</span></button>
+        <a class="primary-button" href="library.html">افتح مكتبة الميمز <span>←</span></a>
         <div class="hero-note"><span>▶</span> فيديوهات سريعة للضحك السريع</div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -37,17 +40,11 @@
         <div class="play-card"><div class="card-shine"></div><div class="card-top"><span>ميم اليوم</span><span>● ● ●</span></div><div class="card-face">😎</div><div class="card-caption">لما تقول هنام بدري<br /><b>وتفتح فيديو واحد بس</b></div><div class="card-play">▶</div></div>
         <div class="sticker sticker-left">ضحك مضمون <span>↗</span></div><div class="sticker sticker-right">100% ميمز</div>
       </div>
-      <a class="scroll-cue" href="#library"><span></span> انزل واستكشف</a>
+      <a class="scroll-cue" href="library.html"><span></span> شوف المكتبة</a>
     </section>
 
-    <section class="library-section" id="library">
-      <div class="section-heading"><div><div class="eyebrow">اختار مودك 🎭</div><h2>مكتبة <span class="gradient-text">الميمز</span></h2></div><div class="library-count" id="countLabel">بنحمّل الضحك...</div></div>
-      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="دوّر على ميم..." /></label></div>
-      <div id="videoGrid" class="video-grid"></div>
-      <div id="emptyState" class="empty-state" hidden><div>🫥</div><h3>لسه مفيش فيديوهات</h3><p>ارجع قريب، الضحك جاي في الطريق!</p></div>
-    </section>
   </main>
-  <footer><a class="brand" href="#home"><span class="brand-icon">✦</span> ميمزاتك <b>هنا</b></a><span>اتعملت عشان الضحكة تعدّي 😄</span><a href="#home">فوق تاني ↑</a></footer>
+  <footer><a class="brand" href="index.html"><span class="brand-icon">✦</span> ميمزاتك <b>هنا</b></a><span>اتعملت عشان الضحكة تعدّي 😄</span><button class="footer-settings" data-open-settings>الإعدادات ⚙</button></footer>
 
   <div id="playerModal" class="modal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div><section class="player-panel" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
@@ -57,6 +54,8 @@
       <p class="modal-hint">الجودات المعروضة هي النسخ الموجودة من الفيديو على الموقع.</p>
     </section>
   </div>
-  <script src="app.js?v=4"></script>
+  <div class="settings-modal" id="settingsModal" aria-hidden="true"><div class="settings-backdrop" data-close-settings></div><section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="close-button" data-close-settings aria-label="إغلاق">×</button><span class="eyebrow">ظبطها على ذوقك</span><h2 id="settingsTitle">إعدادات الموقع</h2><h3>الثيم</h3><div class="theme-options"><button data-theme-choice="purple"><i></i> بنفسجي</button><button data-theme-choice="ocean"><i></i> محيطي</button><button data-theme-choice="sunset"><i></i> غروب</button><button data-theme-choice="mint"><i></i> نعناعي</button></div><label class="motion-setting"><span><b>الحركة والأنيميشن</b><small>حركات وانتقالات لطيفة في الموقع</small></span><input type="checkbox" id="motionToggle" checked /><i></i></label></section></div>
+  <div class="install-modal" id="installModal" aria-hidden="true"><div class="settings-backdrop" data-close-install></div><section class="settings-panel install-panel" role="dialog" aria-modal="true" aria-labelledby="installTitle"><button class="close-button" data-close-install aria-label="إغلاق">×</button><div class="install-symbol">✦</div><h2 id="installTitle">ثبّت ميمزاتك هنا</h2><p id="installInstructions">أضف الموقع لشاشتك الرئيسية عشان تفتحه بسهولة.</p><button class="primary-button install-confirm" id="installConfirm">تثبيت التطبيق <span>↓</span></button></section></div>
+  <script src="site.js?v=1"></script>
 </body>
 </html>
