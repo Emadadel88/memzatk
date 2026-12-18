@@ -45,8 +45,9 @@
     if (!response.ok) throw new Error('تعذر تحميل الفيديوهات.');
     const files = await response.json();
     if (!Array.isArray(files)) return [];
-    return files.filter((file) => file.type === 'file' && allowed.test(file.name) && file.download_url)
-      .map((file) => ({ name: file.name, url: file.download_url }));
+    const videosPath = `${location.pathname.replace(/\/?$/, '/') }videos/`;
+    return files.filter((file) => file.type === 'file' && allowed.test(file.name))
+      .map((file) => ({ name: file.name, url: `${videosPath}${encodeURIComponent(file.name)}` }));
   }
 
   function groupVideos(files) {
